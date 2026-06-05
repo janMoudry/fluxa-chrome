@@ -1,0 +1,58 @@
+{
+	"name": "@moudrey/fluxa-chrome",
+	"version": "0.0.1",
+	"description": "Fluxa plugin for Chrome extension transport.",
+	"type": "module",
+	"main": "dist/index.cjs",
+	"module": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsup src/index.ts --format cjs,esm --dts --clean",
+		"lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"prepublishOnly": "npm run build && npm run typecheck"
+	},
+	"peerDependencies": {
+		"@moudrey/fluxa-core": ">=0.0.2 <0.1.0"
+	},
+	"devDependencies": {
+		"@moudrey/fluxa-core": "^0.0.2",
+		"@typescript-eslint/eslint-plugin": "^7.0.1",
+		"@typescript-eslint/parser": "^7.0.1",
+		"eslint": "^8.57.0",
+		"eslint-plugin-import": "^2.29.1",
+		"tsup": "^8.0.2",
+		"typescript": "^5.4.5",
+		"vitest": "^2.0.5"
+	},
+	"keywords": [
+		"fluxa",
+		"plugin",
+		"events",
+		"chrome",
+		"extension",
+		"mv3"
+	],
+	"author": "Jan Moudry",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/janMoudry/fluxa-chrome.git"
+	},
+	"homepage": "https://github.com/janMoudry/fluxa-chrome",
+	"bugs": {
+		"url": "https://github.com/janMoudry/fluxa-chrome/issues"
+	}
+}
